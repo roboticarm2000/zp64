@@ -1,0 +1,37 @@
+const c64 = @import("c64");
+
+
+
+export fn main() void {
+    c64.console.clear();
+    sidini();
+
+    const maxIt: u8 = 20;
+    var i: u8 = 0;
+    while (i < maxIt) {
+        const val3: i16 = rnd_lo_hi(0, 4);
+        c64.console.print("{x}\n", .{val3});
+        i += 1;
+    }
+
+}
+
+fn rnd_lo_hi(lo: i16, hi: i16) i16 {
+    const span: u16 = hi - lo;
+    const delta: u16 = (span * rnd() )>>8;
+    return lo+delta;
+}
+
+fn sidini() void {
+   const f1 : *volatile u16 = @ptrFromInt(0xd40e);
+   f1.* = 0xffff;
+
+   const f2 : *volatile u8 = @ptrFromInt(0xd412);
+   f2.* = 0x80;
+}
+
+fn rnd() u8 {
+   const result: *volatile u8 = @ptrFromInt(0xd41b);
+   return result.*;
+
+}
